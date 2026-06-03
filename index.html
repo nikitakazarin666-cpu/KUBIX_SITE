@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUBIX — Новое измерение бьюти-аренды</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark': '#0a0a0f',
+                        'card': '#1a1a2e',
+                        'accent': '#c9a84c',
+                        'accent-light': '#e8d5a3',
+                        'glass': 'rgba(26, 26, 46, 0.7)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .glass-effect {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(201, 168, 76, 0.1);
+        }
+        .gradient-accent {
+            background: linear-gradient(135deg, #c9a84c 0%, #e8d5a3 50%, #c9a84c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #c9a84c 0%, #b8941f 100%);
+            color: #0a0a0f;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(201, 168, 76, 0.4);
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-dark text-white min-h-screen selection:bg-accent selection:text-dark">
+
+    <!-- Background Glows -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] bg-[radial-gradient(circle_at_center,rgba(201,168,76,0.08)_0%,transparent_65%)] pointer-events-none z-0"></div>
+
+    <!-- Header / Navbar -->
+    <header class="w-full border-b border-white/5 sticky top-0 bg-dark/80 backdrop-blur-md z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-xl font-black tracking-wider text-white">KU<span class="text-accent">BIX</span></span>
+                <span class="text-[10px] bg-accent/10 border border-accent/20 text-accent px-2 py-0.5 rounded-full font-bold uppercase tracking-widest">Platform</span>
+            </div>
+            <a href="https://t.me/your_bot_link_bot/app" target="_blank" class="text-xs md:text-sm font-semibold text-accent hover:text-accent-light border border-accent/30 hover:border-accent px-4 py-2 rounded-xl transition-all">
+                Открыть Mini App <i class="fas fa-external-link-alt ml-1.5 text-[10px]"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero & Toggle Segment -->
+    <main class="max-w-4xl mx-auto px-4 pt-12 pb-24 relative z-10">
+        
+        <div class="text-center mb-12">
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">
+                Умная бьюти-аренда <br class="hidden md:block"> в один <span class="gradient-accent">Клик</span>
+            </h1>
+            <p class="text-gray-400 text-sm md:text-base max-w-xl mx-auto">
+                Экосистема, которая объединяет амбициозных мастеров и владельцев технологичных пространств. Без посредников и скрытых комиссий.
+            </p>
+        </div>
+
+        <!-- Переключатель вкладок (Табы) -->
+        <div class="p-1 rounded-2xl bg-card/80 border border-white/5 max-w-md mx-auto flex mb-16 shadow-2xl relative">
+            <button onclick="switchTab('masters')" id="tab-btn-masters" class="flex-1 py-3 text-sm font-bold rounded-xl transition-all duration-300 bg-accent text-dark">
+                <i class="fas fa-scissors mr-2"></i> Бьюти-Мастерам
+            </button>
+            <button onclick="switchTab('landlords')" id="tab-btn-landlords" class="flex-1 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-gray-400 hover:text-white">
+                <i class="fas fa-building mr-2"></i> Арендодателям
+            </button>
+        </div>
+
+        <!-- ================= ВКЛАДКА: МАСТЕРАМ ================= -->
+        <div id="content-masters" class="tab-content active space-y-16">
+            
+            <!-- Сетка преимуществ -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl glass-effect space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+                        <i class="fas fa-cube text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Система «Кубиков»</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        Забудьте о фиксированной аренде за месяц. Покупайте внутреннюю валюту (◈) и оплачивайте только реальные минуты работы. Списание идет строго во время процедуры.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl glass-effect space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+                        <i class="fas fa-filter text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Жесткие смарт-кластеры</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        Никакого хаоса. Фильтруйте локации под свою задачу в WebApp: парикмахерское кресло, визажная зона, кушетка для лэшмейкера или маникюрный стол с вытяжкой Verakso.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl glass-effect space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+                        <i class="fas fa-qrcode text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Полный автопилот</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        Выбирайте место по живым фотогалереям, смотрите загруженность и бронируйте. Сгенерированный QR-код в вашем профиле мгновенно откроет смарт-замок двери филиала.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Блок Лид-магнита -->
+            <div class="p-6 md:p-8 rounded-3xl bg-gradient-to-br from-card to-dark border border-accent/20 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="space-y-3 text-center md:text-left max-w-xl">
+                    <span class="bg-accent/10 text-accent text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md border border-accent/20">Подарок для старта</span>
+                    <h3 class="text-xl md:text-2xl font-black text-white">Заберите бесплатный гайд бьюти-маркетинга 🚀</h3>
+                    <p class="text-gray-400 text-xs md:text-sm">
+                        Рассказали, как мастеру упаковать карточки на Yandex Картах и 2GIS, запустить сарафанное радио через NFC-отзывы и поднять средний чек в 2 раза без потери клиентов.
+                    </p>
+                </div>
+                
+                <a href="https://t.me/your_bot_link_bot?start=lead_magnet" target="_blank" class="btn-primary whitespace-nowrap px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 shrink-0">
+                    <i class="fas fa-download"></i> Скачать Гайд бесплатно
+                </a>
+            </div>
+
+            <!-- CTA -->
+            <div class="text-center pt-4">
+                <a href="https://t.me/your_bot_link_bot/app" target="_blank" class="btn-primary inline-flex items-center gap-3 px-8 py-4 rounded-xl text-sm uppercase tracking-wider">
+                    Попробовать KUBIX в Telegram <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- ================= ВКЛАДКА: АРЕНДОДАТЕЛЯМ ================= -->
+        <div id="content-landlords" class="tab-content space-y-16">
+            
+            <!-- Сетка преимуществ -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl glass-effect space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+                        <i class="fas fa-chart-line text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Доходность выше на 35%+</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        Поминутная и почасовая тарификация рабочих мест через систему кубиков приносит на треть больше прибыли, чем классическая сдача бьюти-пространства в субаренду на месяц.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl glass-effect space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+                        <i class="fas fa-bolt text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">0% рутины и администрирования</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        Платформа берет на себя всё: биллинг, онлайн-оплату пакетов кубиков, календарь сетки бронирования и генерацию защищенных QR-кодов для интеграции со смарт-замками дверей.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl glass-effect space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+                        <i class="fas fa-users text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Готовый поток резидентов</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        Размещая свой коворкинг или салон в каталоге KUBIX, вы мгновенно получаете доступ к базе мастеров города, которые ищут оборудованные локации прямо сейчас.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Информационный блок о партнерстве -->
+            <div class="p-6 md:p-8 rounded-3xl glass-effect border border-white/5 flex flex-col md:flex-row items-center gap-6 justify-between">
+                <div class="space-y-2">
+                    <h3 class="text-xl font-bold text-white">У вас простаивают рабочие места или кабинет?</h3>
+                    <p class="text-gray-400 text-xs max-w-xl">
+                        Подключите вашу локацию к платформе KUBIX. Мы настроим категории мест, загрузим фотографии вашей входной группы и оборудования, а также интегрируем систему с вашим умным замком или рецепцией.
+                    </p>
+                </div>
+                <a href="https://t.me/your_bot_link_bot?start=partner" target="_blank" class="text-accent border border-accent/40 hover:bg-accent/10 px-5 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider shrink-0 transition-all text-center w-full md:w-auto">
+                    <i class="fab fa-telegram-plane mr-1"></i> Связаться с нами
+                </a>
+            </div>
+
+            <!-- CTA -->
+            <div class="text-center pt-4">
+                <a href="https://t.me/your_bot_link_bot/app" target="_blank" class="btn-primary inline-flex items-center gap-3 px-8 py-4 rounded-xl text-sm uppercase tracking-wider">
+                    Разместить локацию в каталоге <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-white/5 py-8 bg-dark relative z-10 text-center text-xs text-gray-500">
+        <p>© 2026 KUBIX Ecosystem. Все права защищены. Разработано для Telegram Mini Apps.</p>
+    </footer>
+
+    <!-- Logic Switch Tabs -->
+    <script>
+        function switchTab(target) {
+            // Контент вкладок
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`content-${target}`).classList.add('active');
+
+            // Кнопки табов
+            const btnMasters = document.getElementById('tab-btn-masters');
+            const btnLandlords = document.getElementById('tab-btn-landlords');
+
+            if (target === 'masters') {
+                btnMasters.className = "flex-1 py-3 text-sm font-bold rounded-xl transition-all duration-300 bg-accent text-dark";
+                btnLandlords.className = "flex-1 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-gray-400 hover:text-white";
+            } else {
+                btnLandlords.className = "flex-1 py-3 text-sm font-bold rounded-xl transition-all duration-300 bg-accent text-dark";
+                btnMasters.className = "flex-1 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-gray-400 hover:text-white";
+            }
+        }
+    </script>
+</body>
+</html>
